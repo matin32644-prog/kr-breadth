@@ -101,18 +101,18 @@ h1{font-size:20px;margin:4px 2px 2px;letter-spacing:-.3px}
 
 <section class="card top">
   <div class="big">
-    <div class="k">전체 2,527종목 · 2026-12-07(월) 종가</div>
-    <div class="v">63.1<i class="up">+2.9</i></div>
-    <div class="z">시가 68.5 → 종가 63.1 · <span data-fx="marker">상위 19%</span></div>
+    <div class="k">전체 2,527종목 · 2026-12-08(화) 종가</div>
+    <div class="v">73.8<i class="up">+10.8</i></div>
+    <div class="z">시가 64.2 → 종가 73.8 · <span data-fx="marker">상위 7%</span></div>
   </div>
-  <div class="minis"><div class="mini"><span>코스피</span><b>65.9</b><i class="up">+10.3</i></div><div class="mini"><span>코스닥</span><b>61.8</b><i class="dn">-0.6</i></div></div>
+  <div class="minis"><div class="mini"><span>코스피</span><b>80.0</b><i class="up">+14.1</i></div><div class="mini"><span>코스닥</span><b>70.9</b><i class="up">+9.2</i></div></div>
   <div class="live" id="live" hidden></div>
   <div class="spk" id="spk" hidden></div>
 </section>
 
 <section class="card ev">
   <h2>브레드스 5 밑 «극악» 사건</h2>
-  <p class="st">대기 중: 지금 전체 63.1 · 마지막 사건 2026-06-08 · 2026-06-15에 20 위로 회복해 다음 사건을 받는 상태 · 그 뒤 가장 낮았던 날 2026-06-23 7.2</p>
+  <p class="st">대기 중: 지금 전체 73.8 · 마지막 사건 2026-06-08 · 2026-06-15에 20 위로 회복해 다음 사건을 받는 상태 · 그 뒤 가장 낮았던 날 2026-06-23 7.2</p>
   <div class="evs" id="evs"></div>
   <p class="rule">누르면 그 날짜 앞뒤로 두 차트가 같이 움직여요. 아래 가격 창에서 KODEX 레버리지·코스닥150 레버리지를 고르면 규칙대로 산 날(▲)과 판 날(▼)이 보여요. 규칙: 전체 브레드스가 5 밑인 날 → 다음 날 시가 매수 → KODEX 레버리지는 +25% 익절(손절 없음, 최대 1년), 코스닥150 레버리지는 3거래일째 종가에 정리 · 브레드스가 20 위로 회복해야 다음 사건.</p>
 </section>
@@ -148,7 +148,7 @@ h1{font-size:20px;margin:4px 2px 2px;letter-spacing:-.3px}
   <div class="live" id="mlive" hidden></div>
   <div class="legend" id="lm">&nbsp;</div>
   <div id="cm"></div>
-  <p class="rule">위 두 차트와 날짜 이동·십자선이 같이 움직여요. 날짜는 미국 날짜 그대로라, 같은 날짜의 한국 장이 끝난 뒤에 열린 미국 장 값이에요(한국 오늘 봉은 미국 «어제» 값을 보고 움직여요). 트뷰 INDEX:MMTW 확정값으로 평일 16시쯤 갱신해요. 미국 장중(한국 밤 23:30~새벽 6시, 서머타임엔 한 시간 빠름)엔 부스터 위젯이 15분마다 센 추정값(트뷰 15분 늦은 시세)을 주황 점선과 점으로 덧붙이고, 장이 끝나 확정값이 나오면 16시 갱신 전까지 그 값을 미리 보여줘요.</p>
+  <p class="rule">위 두 차트와 날짜 이동·십자선이 같이 움직여요. 날짜는 미국 날짜 그대로라, 같은 날짜의 한국 장이 끝난 뒤에 열린 미국 장 값이에요(한국 오늘 봉은 미국 «어제» 값을 보고 움직여요). 트뷰 INDEX:MMTW 확정값으로 평일 16시쯤 갱신해요. 미국 장중(한국 밤 23:30~새벽 6시, 서머타임엔 한 시간 빠름)엔 부스터 위젯이 15분마다 센 추정값(키움 실시간 시세, 키움이 안 되면 트뷰 15분 늦은 시세)을 주황 점선과 점으로 덧붙이고, 장이 끝나 확정값이 나오면 16시 갱신 전까지 그 값을 미리 보여줘요.</p>
   <p class="rule" id="mqn" hidden></p>
 </section>
 
@@ -416,7 +416,7 @@ function poll(){Promise.all([getLive(),getUS()]).then(function(a){var ch=applyLi
 // 미국 추정 칸: data.json 마지막 확정 미국 날짜(mq.l)보다 새 날짜만. 자리 = 그 미국 날짜 이상인 첫 한국 칸(한국 휴장이면 다음 칸)
 function usCalc(){U=null;if(!BU||!BU.us||BU.us.v==null||!D.m||!D.mq||!D.mq.l)return;var u=BU.us;if(u.d<=D.mq.l)return;
   var i=D.t.length-1;while(i>0&&D.t[i-1]>=u.d)i--;if(D.t[i]<u.d)i=-1;var j=(i<0?D.t.length:i)-1;while(j>0&&D.m[j]==null)j--;
-  U={i:i,j:j,v:u.v,t:u.t,d:u.d,kind:u.kind};}
+  U={i:i,j:j,v:u.v,t:u.t,d:u.d,kind:u.kind,src:u.src};}
 function mval(i){return (U&&U.i>=0&&i===U.i)?U.v:D.m[i];}
 function usLab(){return U.kind==="conf"?"마감 확정(16시 반영 전)":"장중 추정 "+U.t;}
 function usDraw(){if(!sm)return;usCalc();
@@ -427,7 +427,7 @@ function usDraw(){if(!sm)return;usCalc();
   usBox();}
 function usBox(){var el=document.getElementById("mlive");if(!U){el.hidden=true;return;}
   var pv=D.m[U.j],d=(pv==null)?null:U.v-pv,r=mrank(U.v);
-  el.innerHTML="<div class='lbx'><div class='lhd'>"+(U.kind==="conf"?"<span class='lv'>🇺🇸 미국 "+md2(U.d)+" 장 마감 확정</span> · 페이지 자료엔 평일 16시쯤 들어가요":"<span class='lv'>📡 미국 "+md2(U.d)+" 장중 추정</span> · 한국 시각 "+U.t+" 시세 · 트뷰 15분 늦은 값 · 15분마다")+"</div>"
+  el.innerHTML="<div class='lbx'><div class='lhd'>"+(U.kind==="conf"?"<span class='lv'>🇺🇸 미국 "+md2(U.d)+" 장 마감 확정</span> · 페이지 자료엔 평일 16시쯤 들어가요":"<span class='lv'>📡 미국 "+md2(U.d)+" 장중 추정</span> · 한국 시각 "+U.t+" 시세 · "+(U.src==="kiwoom"?"키움 실시간 값":"트뷰 15분 늦은 값")+" · 15분마다")+"</div>"
     +"<div class='lflow'>"+(pv==null?"":"<span class='lfrom'>"+md2(D.mq.l)+" 확정 MMTW <b>"+f1(pv)+"</b></span><span class='larr'>→</span>")
     +"<b class='lnow'>"+f1(U.v)+"</b>"+pill(d)+(U.v<10?"<span class='lbad'>10 밑</span>":(U.v<20?"<span class='lbad w'>20 밑</span>":""))+"</div>"
     +(r==null?"":"<div class='lsub'><span>"+D.mq.f.slice(0,4)+"년 뒤 하위 <b>"+fpct(r)+"%</b></span></div>")+"</div>";el.hidden=false;}
