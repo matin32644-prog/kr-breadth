@@ -148,7 +148,7 @@ h1{font-size:20px;margin:4px 2px 2px;letter-spacing:-.3px}
   <div class="live" id="mlive" hidden></div>
   <div class="legend" id="lm">&nbsp;</div>
   <div id="cm"></div>
-  <p class="rule">위 두 차트와 날짜 이동·십자선이 같이 움직여요. 날짜는 미국 날짜 그대로라, 같은 날짜의 한국 장이 끝난 뒤에 열린 미국 장 값이에요(한국 오늘 봉은 미국 «어제» 값을 보고 움직여요). 트뷰 INDEX:MMTW 확정값으로 평일 16시쯤 갱신해요. 미국 장중(한국 밤 23:30~새벽 6시, 서머타임엔 한 시간 빠름)엔 부스터 위젯이 15분마다 센 추정값(키움 실시간 시세, 키움이 안 되면 트뷰 15분 늦은 시세)을 주황 점선과 점으로 덧붙이고, 장이 끝나 확정값이 나오면 16시 갱신 전까지 그 값을 미리 보여줘요.</p>
+  <p class="rule">위 두 차트와 날짜 이동·십자선이 같이 움직여요. 날짜는 미국 날짜 그대로라, 같은 날짜의 한국 장이 끝난 뒤에 열린 미국 장 값이에요(한국 오늘 봉은 미국 «어제» 값을 보고 움직여요). 트뷰 INDEX:MMTW 확정값으로 평일 16시쯤 갱신해요. 미국 장중(한국 밤 23:30~새벽 6시, 서머타임엔 한 시간 빠름)엔 부스터 위젯이 5분마다 센 추정값(키움 실시간 시세, 키움이 안 되면 트뷰 15분 늦은 시세)을 주황 점선과 점으로 덧붙이고, 장이 끝나 확정값이 나오면 16시 갱신 전까지 그 값을 미리 보여줘요.</p>
   <p class="rule" id="mqn" hidden></p>
 </section>
 
@@ -427,7 +427,7 @@ function usDraw(){if(!sm)return;usCalc();
   usBox();}
 function usBox(){var el=document.getElementById("mlive");if(!U){el.hidden=true;return;}
   var pv=D.m[U.j],d=(pv==null)?null:U.v-pv,r=mrank(U.v);
-  el.innerHTML="<div class='lbx'><div class='lhd'>"+(U.kind==="conf"?"<span class='lv'>🇺🇸 미국 "+md2(U.d)+" 장 마감 확정</span> · 페이지 자료엔 평일 16시쯤 들어가요":"<span class='lv'>📡 미국 "+md2(U.d)+" 장중 추정</span> · 한국 시각 "+U.t+" 시세 · "+(U.src==="kiwoom"?"키움 실시간 값":"트뷰 15분 늦은 값")+" · 15분마다")+"</div>"
+  el.innerHTML="<div class='lbx'><div class='lhd'>"+(U.kind==="conf"?"<span class='lv'>🇺🇸 미국 "+md2(U.d)+" 장 마감 확정</span> · 페이지 자료엔 평일 16시쯤 들어가요":"<span class='lv'>📡 미국 "+md2(U.d)+" 장중 추정</span> · 한국 시각 "+U.t+" 시세 · "+(U.src==="kiwoom"?"키움 실시간 값":"트뷰 15분 늦은 값")+" · 5분마다")+"</div>"
     +"<div class='lflow'>"+(pv==null?"":"<span class='lfrom'>"+md2(D.mq.l)+" 확정 MMTW <b>"+f1(pv)+"</b></span><span class='larr'>→</span>")
     +"<b class='lnow'>"+f1(U.v)+"</b>"+pill(d)+(U.v<10?"<span class='lbad'>10 밑</span>":(U.v<20?"<span class='lbad w'>20 밑</span>":""))+"</div>"
     +(r==null?"":"<div class='lsub'><span>"+D.mq.f.slice(0,4)+"년 뒤 하위 <b>"+fpct(r)+"%</b></span></div>")+"</div>";el.hidden=false;}
